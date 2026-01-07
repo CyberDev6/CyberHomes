@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberHomes</title>
+<style>
+:root{--gold:#c9a227;--white:#fff;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;}
+body{background:var(--white);color:var(--gold);}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:var(--white);border-bottom:2px solid var(--gold);}
+header h1{color:var(--gold);font-size:clamp(20px,5vw,32px);}
+nav a{margin-left:10px;text-decoration:none;color:var(--gold);font-weight:500;cursor:pointer;font-size:clamp(10px,2.5vw,16px);}
+nav a:hover{text-decoration:underline;}
+section{display:none;padding:10px 5%;width:90%;margin:auto;}
+section.active{display:block;}
+.hero{position:relative;min-height:40vh;overflow:hidden;border-radius:10px;}
+.hero-slide{position:absolute;top:0;left:0;width:100%;height:100%;background-size:cover;background-position:center;transition:opacity 1s;opacity:0;border-radius:10px;}
+.hero-slide.active{opacity:1;}
+.hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.3);border-radius:10px;}
+.hero-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--white);text-align:center;width:90%;}
+.hero-content h1{font-size:clamp(18px,5vw,36px);margin-bottom:10px;}
+.hero-content p{font-size:clamp(12px,3vw,18px);margin-bottom:15px;}
+.hero-content input{width:90%;max-width:300px;padding:10px;border:none;border-radius:5px;margin-bottom:10px;}
+.hero-content button{padding:10px 20px;border:none;border-radius:5px;background:var(--gold);color:var(--white);font-weight:bold;cursor:pointer;width:90%;max-width:150px;}
+.hero-content button:hover{background:#b39420;transition:.3s;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:15px;margin-top:20px;}
+.card{background:var(--white);border:2px solid var(--gold);border-radius:10px;overflow:hidden;transition:.3s;text-align:center;}
+.card img{width:100%;height:auto;object-fit:cover;}
+.card div{padding:10px;}
+.card h3{color:var(--gold);margin-bottom:5px;font-size:clamp(12px,3vw,18px);}
+.card p{margin-bottom:5px;font-size:clamp(10px,2.5vw,14px);}
+.card .price{font-weight:bold;margin-bottom:5px;}
+.card button{margin:3px;background:var(--gold);color:var(--white);padding:5px 8px;border-radius:5px;font-size:clamp(10px,2.5vw,14px);}
+.card button:hover{background:#b39420;transition:.3s;}
+button.logout{background:var(--gold);color:#fff;padding:5px 10px;border:none;border-radius:5px;cursor:pointer;font-size:clamp(10px,2.5vw,14px);}
+input,textarea{padding:8px;width:100%;margin:5px 0;border-radius:5px;border:1px solid var(--gold);}
+button{padding:8px 15px;background:var(--gold);color:#fff;border:none;border-radius:5px;cursor:pointer;margin-top:5px;font-size:clamp(10px,2.5vw,14px);}
+button:hover{background:#b39420;transition:.3s;}
+h2{color:var(--gold);margin-bottom:15px;text-align:center;font-size:clamp(16px,4vw,24px);}
+footer{background:var(--gold);color:var(--white);text-align:center;padding:10px;font-size:clamp(10px,3vw,14px);}
+footer a{color:var(--white);text-decoration:none;margin:0 5px;}
+footer a:hover{text-decoration:underline;}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);font-size:20px;color:#fff;background:rgba(0,0,0,.3);padding:5px;border-radius:50%;cursor:pointer;}
+.arrow.left{left:10px;}
+.arrow.right{right:10px;}
+@media(max-width:480px){
+header{flex-direction:column;align-items:flex-start;}
+nav a{margin:5px 5px;}
+.hero-content input,.hero-content button{width:100%;margin-bottom:5px;}
+.grid{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;}
+.card div{padding:5px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>CyberHomes</h1>
+<nav>
+<a onclick="showSection('home')">Home</a>
+<a onclick="showSection('listings')">Listings</a>
+<a onclick="showSection('agent')">Agent</a>
+<a onclick="showSection('favorites')">Favorites</a>
+<a onclick="showSection('bookings')">My Bookings</a>
+<a onclick="showSection('login')">Login</a>
+</nav>
+<button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<section id="home" class="active">
+<div class="hero">
+<div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1599423300746-b62533397364?auto=format&fit=crop&w=1600&q=80');"></div>
+<div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80');"></div>
+<div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=80');"></div>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1>Find Your Dream Home</h1>
+<p>Luxury properties across the USA</p>
+<input type="text" id="heroSearch" placeholder="Search by city, neighborhood...">
+<button onclick="showSection('listings')">Search</button>
+</div>
+<div class="arrow left" onclick="prevSlide()">&#10094;</div>
+<div class="arrow right" onclick="nextSlide()">&#10095;</div>
+</div>
+<h2>Featured Properties</h2>
+<div class="grid" id="featured"></div>
+</section>
+
+<section id="listings">
+<h2>USA Properties</h2>
+<input type="text" id="searchInput" placeholder="Search by city or address">
+<div class="grid" id="propertyGrid"></div>
+</section>
+
+<section id="propertyDetails">
+<h2 id="propTitle"></h2>
+<img id="propImg" src="" style="width:100%;height:auto;border-radius:10px;margin-bottom:10px;">
+<p id="propAddr"></p>
+<p id="propPrice"></p>
+<div id="map" style="width:100%;height:200px;margin-top:10px;"></div>
+<label>Down Payment %: <input type="number" id="dp" value="20" min="1" max="100"></label>
+<p>Down Payment Amount: $<span id="dpAmount"></span></p>
+<button onclick="confirmBooking()">Pay & Book</button>
+</section>
+
+<section id="agent">
+<h2>Agent Profile</h2>
+<img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e" style="width:150px;height:150px;border-radius:50%;object-fit:cover;">
+<h3>John Doe</h3>
+<p>Luxury Real Estate Agent</p>
+<button onclick="window.open('https://wa.me/1234567890')">WhatsApp</button>
+<button onclick="window.location.href='mailto:agent@cyberhomes.com'">Email</button>
+</section>
+
+<section id="favorites">
+<h2>Saved Favorites</h2>
+<div id="favoritesList"></div>
+</section>
+
+<section id="bookings">
+<h2>My Bookings</h2>
+<div id="bookingsList"></div>
+</section>
+
+<section id="login">
+<h2>Login</h2>
+<input type="email" id="loginEmail" placeholder="Email">
+<input type="password" id="loginPassword" placeholder="Password">
+<button onclick="login()">Login</button>
+</section>
+
+<footer>
+<p>© 2026 CyberHomes | All Rights Reserved</p>
+<p>Follow us: <a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">WhatsApp</a></p>
+</footer>
+
+<script>
+// Sections
+let sections=document.querySelectorAll("section");
+function showSection(id){sections.forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");}
+
+// Login / Logout
+function login(){let email=document.getElementById("loginEmail").value;let pass=document.getElementById("loginPassword").value;if(email && pass){ localStorage.setItem("loggedIn","true"); alert("Login Successful!"); showSection("home"); }else{ alert("Fill all fields"); }}
+function logout(){ localStorage.removeItem("loggedIn"); alert("Logged out"); showSection("login"); }
+
+// Properties
+let properties=[
+{name:"Luxury Villa",addr:"742 Evergreen Terrace, Los Angeles, CA",price:"1250000",img:"https://images.unsplash.com/photo-1564013799919-ab600027ffc6",lat:34.0522,lng:-118.2437},
+{name:"Modern Duplex",addr:"1200 Ocean Drive, Miami, FL",price:"850000",img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c",lat:25.7617,lng:-80.1918},
+{name:"Family Home",addr:"88 Maple Street, Dallas, TX",price:"2500",img:"https://images.unsplash.com/photo-1580587771525-78b9dba3b914",lat:32.7767,lng:-96.797}
+];
+
+// Render Featured & Listings
+let featuredDiv=document.getElementById("featured");
+let gridDiv=document.getElementById("propertyGrid");
+properties.forEach(p=>{
+let card=`<div class="card"><img src="${p.img}"><div><h3>${p.name}</h3><p>${p.addr}</p><p class="price">$${Number(p.price).toLocaleString()}</p><button onclick="saveFavorite('${p.name}','${p.addr}','$${Number(p.price).toLocaleString()}')">❤️ Save</button><button onclick="viewProperty('${p.name}')">View Details</button></div></div>`;
+featuredDiv.innerHTML+=card;gridDiv.innerHTML+=card;
+});
+
+// Favorites
+function saveFavorite(name,addr,price){let fav=JSON.parse(localStorage.getItem("favorites"))||[];if(!fav.find(f=>f.name===name)){ fav.push({name,addr,price}); }localStorage.setItem("favorites",JSON.stringify(fav)); renderFavorites();}
+function renderFavorites(){let fav=JSON.parse(localStorage.getItem("favorites"))||[];let div=document.getElementById("favoritesList"); div.innerHTML="";if(fav.length===0){div.innerHTML="<p>No favorites yet.</p>";} fav.forEach(f=>{ div.innerHTML+=`<div class="card"><h3>${f.name}</h3><p>${f.addr}</p><p>${f.price}</p></div>`; });}
+
+// Property Details
+let currentProperty=null;
+function viewProperty(name){let prop=properties.find(p=>p.name===name);currentProperty=prop;document.getElementById("propTitle").innerText=prop.name;document.getElementById("propImg").src=prop.img;document.getElementById("propAddr").innerText=prop.addr;document.getElementById("propPrice").innerText="$"+Number(prop.price).toLocaleString();document.getElementById("dp").value=20;document.getElementById("dpAmount").innerText=Math.round(prop.price*0.2).toLocaleString();initMap(prop.lat,prop.lng);showSection("propertyDetails");}
+
+// Down Payment
+let dpInput=document.getElementById("dp");
+dpInput.addEventListener("input",()=>{if(currentProperty){document.getElementById("dpAmount").innerText=Math.round(currentProperty.price*(dpInput.value/100)).toLocaleString();}});
+
+// Booking
+function confirmBooking(){if(!currentProperty)return;let dp=dpInput.value;let bookings=JSON.parse(localStorage.getItem("bookings"))||[];bookings.push({name:currentProperty.name,addr:currentProperty.addr,price:currentProperty.price,dp});localStorage.setItem("bookings",JSON.stringify(bookings));renderBookings();showSection("bookings");}
+function renderBookings(){let bookings=JSON.parse(localStorage.getItem("bookings"))||[];let div=document.getElementById("bookingsList"); div.innerHTML="";if(bookings.length===0){div.innerHTML="<p>No bookings yet.</p>";} bookings.forEach(b=>{ div.innerHTML+=`<div class="card"><h3>${b.name}</h3><p>${b.addr}</p><p>Price: $${Number(b.price).toLocaleString()}</p><p>Down Payment: ${b.dp}%</p></div>`; });}
+
+// Search
+document.getElementById("searchInput").addEventListener("keyup",function(){let val=this.value.toLowerCase();gridDiv.querySelectorAll(".card").forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(val)?"block":"none";});});
+document.getElementById("heroSearch").addEventListener("keyup",function(){let val=this.value.toLowerCase();gridDiv.querySelectorAll(".card").forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(val)?"block":"none";});});
+
+// Google Maps
+function initMap(lat,lng){document.getElementById("map").innerHTML="";let iframe=document.createElement("iframe");iframe.width="100%";iframe.height="200";iframe.style.border=0;iframe.src=`https://www.google.com/maps?q=${lat},${lng}&hl=es;z=14&output=embed`;document.getElementById("map").appendChild(iframe);}
+
+// Hero Carousel
+let slides=document.querySelectorAll(".hero-slide"); let current=0;
+function showSlide(index){slides.forEach(s=>s.classList.remove("active"));slides[index].classList.add("active");}
+function nextSlide(){current=(current+1)%slides.length;showSlide(current);}
+function prevSlide(){current=(current-1+slides.length)%slides.length;showSlide(current);}
+setInterval(nextSlide,5000);
+
+// Initial
+renderFavorites();
+renderBookings();
+</script>
+</body>
+</html>
